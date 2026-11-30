@@ -1,0 +1,144 @@
+import { useState } from 'react';
+import { Quote, User } from 'lucide-react';
+import { ACADEMY } from '../../data/academy';
+import { MEDIA } from '../../data/media';
+
+interface DirectorMessageSectionProps {
+  tone?: 'light' | 'dark';
+  sectionLabel?: string;
+}
+
+export function DirectorMessageSection({
+  tone = 'light',
+  sectionLabel,
+}: DirectorMessageSectionProps) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const isDark = tone === 'dark';
+
+  return (
+    <section
+      className={
+        isDark
+          ? 'reveal-section bg-[#0B203D] py-24 border-y border-[#C6A45B]/25 text-white'
+          : 'reveal-section bg-[#F5F6F8] py-24 border-y border-[#071A33]/10 text-[#071A33]'
+      }
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div
+          className={
+            isDark
+              ? 'rounded-sm border border-[#C6A45B]/35 bg-[#071A33] p-8 sm:p-12 lg:p-14'
+              : 'rounded-sm border border-[#C6A45B]/55 bg-white p-8 sm:p-12 lg:p-14'
+          }
+        >
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
+            {/* Director Portrait Column */}
+            <div className="lg:col-span-4 flex flex-col items-center text-center">
+              <div className="relative w-full max-w-[300px] overflow-hidden rounded-sm border-2 border-[#C6A45B]/75 bg-[#071A33] aspect-[3/4]">
+                {!imgFailed ? (
+                  <img
+                    src={MEDIA.directorPortraitPath}
+                    alt={`${ACADEMY.director}, ${ACADEMY.directorTitle} — ${ACADEMY.name}`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgFailed(true)}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#E5CD96]">
+                    <User className="h-10 w-10" />
+                    <p className="mt-3 font-serif text-xl font-semibold text-white">
+                      {ACADEMY.director}
+                    </p>
+                  </div>
+                )}
+                {/* Subtle official academy circular emblem in bottom-right corner */}
+                <span className="pointer-events-none absolute bottom-3 right-3 h-10 w-10 overflow-hidden rounded-full border border-[#E5CD96]/80 bg-[#071A33] shadow-md">
+                  <img
+                    src={MEDIA.officialLogoPath}
+                    alt=""
+                    aria-hidden="true"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover scale-[1.03]"
+                  />
+                </span>
+              </div>
+
+              <div className="mt-6 space-y-1">
+                <h3
+                  className={`font-serif text-2xl font-semibold tracking-wide ${
+                    isDark ? 'text-white' : 'text-[#071A33]'
+                  }`}
+                >
+                  {ACADEMY.director.toUpperCase()}
+                </h3>
+                <p
+                  className={`text-xs font-semibold tracking-[0.18em] uppercase ${
+                    isDark ? 'text-[#E5CD96]' : 'text-[#9A7A38]'
+                  }`}
+                >
+                  {ACADEMY.directorTitle}
+                </p>
+                <p
+                  className={`text-xs ${
+                    isDark ? 'text-[#F5F6F8]/65' : 'text-[#183B5B]/75'
+                  }`}
+                >
+                  Ave Maria Aviation Academy
+                </p>
+              </div>
+            </div>
+
+            {/* Director Message Editorial Copy */}
+            <div className="lg:col-span-8 space-y-6">
+              <div className="flex items-center gap-2.5">
+                <Quote
+                  className={`h-4 w-4 shrink-0 ${
+                    isDark ? 'text-[#E5CD96]' : 'text-[#9A7A38]'
+                  }`}
+                  aria-hidden="true"
+                />
+                <p
+                  className={`text-xs font-semibold tracking-[0.2em] uppercase ${
+                    isDark ? 'text-[#E5CD96]' : 'text-[#9A7A38]'
+                  }`}
+                >
+                  {sectionLabel ?? ACADEMY.directorMessage.kicker}
+                </p>
+              </div>
+
+              <h2
+                className={`font-serif text-3xl sm:text-4xl font-semibold leading-[1.2] text-balance ${
+                  isDark ? 'text-white' : 'text-[#071A33]'
+                }`}
+              >
+                {ACADEMY.directorMessage.quoteHeadline}
+              </h2>
+
+              <div
+                className={`space-y-4 text-base leading-relaxed ${
+                  isDark ? 'text-[#F5F6F8]/82' : 'text-[#183B5B]'
+                }`}
+              >
+                {ACADEMY.directorMessage.paragraphs.map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
+
+              <div className="pt-3 flex items-center gap-4">
+                <span className="h-[2px] w-12 bg-[#C6A45B]" aria-hidden="true" />
+                <span
+                  className={`text-xs font-semibold tracking-[0.2em] uppercase ${
+                    isDark ? 'text-[#E5CD96]' : 'text-[#9A7A38]'
+                  }`}
+                >
+                  {ACADEMY.tagline.toUpperCase()}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

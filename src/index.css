@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-navy-950: #041021;
+  --color-navy-900: #071A33;
+  --color-navy-800: #0E2747;
+  --color-navy-700: #183B5B;
+  --color-gold-300: #E5CD96;
+  --color-gold-400: #D4B572;
+  --color-gold-500: #C6A45B;
+  --color-gold-600: #A88740;
+  --color-cloud-50: #F5F6F8;
+  --color-cloud-100: #E8ECF2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #071A33;
+    color: #F5F6F8;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+.gold-hairline {
+  background: linear-gradient(90deg, rgba(198, 164, 91, 0) 0%, rgba(198, 164, 91, 0.65) 50%, rgba(198, 164, 91, 0) 100%);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #F0DDB0 0%, #C6A45B 55%, #A6843C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes runwayGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.runway-light {
+  animation: runwayGlow 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes galleryPanZoomA {
+  0% {
+    transform: scale(1.04) translate3d(-1.5%, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(1.8%, -1.2%, 0);
+  }
+}
+
+@keyframes galleryPanZoomB {
+  0% {
+    transform: scale(1.12) translate3d(1.6%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-1.6%, 1.2%, 0);
+  }
+}
+
+@keyframes galleryPanZoomC {
+  0% {
+    transform: scale(1.03) translate3d(0%, 1.4%, 0);
+  }
+  100% {
+    transform: scale(1.13) translate3d(-1.4%, -1.2%, 0);
+  }
+}
+
+@keyframes galleryPanZoomD {
+  0% {
+    transform: scale(1.04) translate3d(1.2%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.15) translate3d(-1.2%, -1%, 0);
+  }
+}
+
+@keyframes galleryPanZoomE {
+  0% {
+    transform: scale(1.13) translate3d(-1.4%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1.6%, 0.8%, 0);
+  }
+}
+
+@keyframes galleryPanZoomF {
+  0% {
+    transform: scale(1.04) translate3d(-1.2%, 1.4%, 0);
+  }
+  100% {
+    transform: scale(1.15) translate3d(1.4%, -1.4%, 0);
+  }
+}
+
+.gallery-motion-0 {
+  animation: galleryPanZoomA 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.gallery-motion-1 {
+  animation: galleryPanZoomB 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.gallery-motion-2 {
+  animation: galleryPanZoomC 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.gallery-motion-3 {
+  animation: galleryPanZoomD 13.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.gallery-motion-4 {
+  animation: galleryPanZoomE 15.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.gallery-motion-5 {
+  animation: galleryPanZoomF 14.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* 3D Animated Luxury Gallery Stage */
+.gallery-3d-stage {
+  perspective: 1150px;
+  transform-style: preserve-3d;
+}
+
+.gallery-3d-surface {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes gallery3DFloat0 {
+  0%, 100% {
+    transform: rotateX(2.4deg) rotateY(-3.2deg) translateY(0px) translateZ(0px);
+  }
+  50% {
+    transform: rotateX(-2.2deg) rotateY(3.4deg) translateY(-7px) translateZ(10px);
+  }
+}
+
+@keyframes gallery3DFloat1 {
+  0%, 100% {
+    transform: rotateX(-2.2deg) rotateY(2.8deg) translateY(-2px) translateZ(4px);
+  }
+  50% {
+    transform: rotateX(2.6deg) rotateY(-3.2deg) translateY(-8px) translateZ(12px);
+  }
+}
+
+@keyframes gallery3DFloat2 {
+  0%, 100% {
+    transform: rotateX(2.8deg) rotateY(3.2deg) translateY(0px) translateZ(2px);
+  }
+  50% {
+    transform: rotateX(-2.4deg) rotateY(-2.8deg) translateY(-7px) translateZ(11px);
+  }
+}
+
+@keyframes gallery3DFloat3 {
+  0%, 100% {
+    transform: rotateX(-2.6deg) rotateY(-2.8deg) translateY(-1px) translateZ(2px);
+  }
+  50% {
+    transform: rotateX(2.4deg) rotateY(3.5deg) translateY(-8px) translateZ(12px);
+  }
+}
+
+@keyframes gallery3DFloat4 {
+  0%, 100% {
+    transform: rotateX(2deg) rotateY(3.4deg) translateY(-2px) translateZ(4px);
+  }
+  50% {
+    transform: rotateX(-2.6deg) rotateY(-3deg) translateY(-7px) translateZ(10px);
+  }
+}
+
+@keyframes gallery3DFloat5 {
+  0%, 100% {
+    transform: rotateX(-2.4deg) rotateY(3deg) translateY(0px) translateZ(0px);
+  }
+  50% {
+    transform: rotateX(2.6deg) rotateY(-3.4deg) translateY(-8px) translateZ(12px);
+  }
+}
+
+@keyframes galleryGoldSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  50% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translateX(240%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.gallery-3d-float-0 {
+  animation: gallery3DFloat0 7.2s ease-in-out infinite;
+}
+
+.gallery-3d-float-1 {
+  animation: gallery3DFloat1 7.8s ease-in-out -1.3s infinite;
+}
+
+.gallery-3d-float-2 {
+  animation: gallery3DFloat2 7.5s ease-in-out -2.6s infinite;
+}
+
+.gallery-3d-float-3 {
+  animation: gallery3DFloat3 8.1s ease-in-out -3.8s infinite;
+}
+
+.gallery-3d-float-4 {
+  animation: gallery3DFloat4 7.4s ease-in-out -5.1s infinite;
+}
+
+.gallery-3d-float-5 {
+  animation: gallery3DFloat5 7.9s ease-in-out -6.2s infinite;
+}
+
+.gallery-3d-sheen {
+  animation: galleryGoldSweep 8.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Dark & Light Shining Gold Luxury Placement Theme */
+.placement-dark-gold-section {
+  background:
+    radial-gradient(ellipse 68% 42% at 50% 0%, rgba(238, 202, 114, 0.24) 0%, transparent 72%),
+    radial-gradient(circle 420px at 12% 88%, rgba(198, 152, 58, 0.16) 0%, transparent 70%),
+    radial-gradient(circle 420px at 88% 84%, rgba(235, 198, 110, 0.15) 0%, transparent 70%),
+    linear-gradient(155deg, #0C0904 0%, #1B1407 38%, #281E0B 68%, #0E0A04 100%);
+}
+
+.placement-light-gold-card {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(255, 252, 240, 0.85) 0%, transparent 65%),
+    linear-gradient(142deg, #FAF1D8 0%, #EED69A 30%, #FFF9E9 54%, #E4C375 82%, #F6E6BD 100%);
+}
+
+.placement-dark-gold-pathway {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 0%, rgba(229, 193, 103, 0.14) 0%, transparent 70%),
+    linear-gradient(152deg, #1B1408 0%, #0E0B05 56%, #22190A 100%);
+}
+
+/* Light Shiny Gold Luxury Curriculum Section Theme */
+.curriculum-light-gold-section {
+  background:
+    radial-gradient(ellipse 78% 46% at 50% 0%, rgba(255, 252, 241, 0.92) 0%, transparent 70%),
+    radial-gradient(circle 460px at 8% 82%, rgba(232, 193, 100, 0.34) 0%, transparent 72%),
+    radial-gradient(circle 460px at 92% 24%, rgba(240, 206, 122, 0.32) 0%, transparent 72%),
+    linear-gradient(146deg, #FBF2DA 0%, #F0D998 32%, #FFF9E9 56%, #E8C978 86%, #F7E8BE 100%);
+}
+
+.curriculum-light-gold-card {
+  background:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 255, 255, 0.96) 0%, transparent 65%),
+    linear-gradient(162deg, rgba(255, 254, 249, 0.97) 0%, rgba(253, 246, 227, 0.94) 58%, rgba(246, 230, 187, 0.9) 100%);
+}
+
+@keyframes goldFoilSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  55% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.gold-foil-sheen {
+  animation: goldFoilSweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes goldTitleShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.shining-gold-heading {
+  background: linear-gradient(110deg, #E8C778 0%, #FFF6DA 28%, #C99A3B 52%, #FFF3CE 76%, #D8B059 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldTitleShimmer 6.5s ease-in-out infinite;
+}
+
+.burnished-gold-stat {
+  background: linear-gradient(135deg, #5C3D07 0%, #9E6E16 28%, #D8A438 48%, #744D0B 72%, #3D2603 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldTitleShimmer 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runway-light {
+    animation: none;
+    opacity: 0.8;
+  }
+
+  .gallery-motion-0,
+  .gallery-motion-1,
+  .gallery-motion-2,
+  .gallery-motion-3,
+  .gallery-motion-4,
+  .gallery-motion-5,
+  .gallery-3d-float-0,
+  .gallery-3d-float-1,
+  .gallery-3d-float-2,
+  .gallery-3d-float-3,
+  .gallery-3d-float-4,
+  .gallery-3d-float-5,
+  .gallery-3d-sheen,
+  .gold-foil-sheen,
+  .shining-gold-heading,
+  .burnished-gold-stat {
+    animation: none;
+    transform: none;
+  }
+}

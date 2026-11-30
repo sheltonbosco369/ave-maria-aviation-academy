@@ -1,0 +1,6 @@
+{
+  "name": "Ave Maria Aviation Academy",
+  "description": "Premier aviation training academy in Colachel, Kanyakumari District, Tamil Nadu offering Ground Staff Management and Cabin Crew Management programmes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
