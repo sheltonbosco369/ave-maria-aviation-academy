@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { ACADEMY } from '../data/academy';
 import { FLAGSHIP_COURSES, SUPPORTING_MODULES } from '../data/courses';
-import { BrandedAviationPhoto } from '../components/branding/BrandMark';
+import { AnimatedCourseVisual } from '../components/courses/AnimatedCourseVisual';
 import { BrochureSection } from '../components/courses/BrochureSection';
 import { AdmissionsCtaBand } from '../components/layout/AdmissionsCtaBand';
 
@@ -53,11 +53,15 @@ export function CoursesPage({ onNavigate, onEnquireCourse }: CoursesPageProps) {
                     idx % 2 === 1 ? 'lg:order-2' : ''
                   }`}
                 >
-                  <BrandedAviationPhoto
+                  <AnimatedCourseVisual
                     src={course.image}
                     alt={course.imageAlt}
-                    caption={`Course ${course.number}`}
-                    className="h-full min-h-[280px] w-full border-0"
+                    courseNumber={course.number}
+                    roleSummary={course.roleVisualSummary}
+                    variant={
+                      course.id === 'ground-staff-management' ? 'ground' : 'cabin'
+                    }
+                    className="h-full min-h-[450px] sm:min-h-[520px] w-full"
                   />
                 </div>
 

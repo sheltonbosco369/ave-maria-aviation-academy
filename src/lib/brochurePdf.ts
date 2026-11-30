@@ -1,7 +1,11 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 
 const BROCHURE_FILENAME = 'Ave-Maria-Aviation-Academy-Brochure.pdf';
-const LOGO_PUBLIC_PATH = '/assets/logo/official-logo-circle.png';
+const envBase =
+  typeof import.meta !== 'undefined' &&
+  (import.meta as ImportMeta & { env?: { BASE_URL?: string } }).env?.BASE_URL;
+const normalizedBase = !envBase || envBase === './' ? '/' : envBase.endsWith('/') ? envBase : `${envBase}/`;
+const LOGO_PUBLIC_PATH = `${normalizedBase}assets/logo/official-logo-circle.png`;
 
 const COLORS = {
   navy: rgb(7 / 255, 26 / 255, 51 / 255),
@@ -113,7 +117,7 @@ const VERIFIED_PLACEMENTS = [
     name: 'Aarthi Mano',
     role: 'Customer Service Executive',
     airport: 'Chennai International Airport',
-    batch: 'Batch 2024',
+    batch: 'Batch 2026',
     quote:
       '"Dedicated English and German training gave me the poise needed to clear my airport interview on the very first attempt."',
   },
@@ -121,7 +125,7 @@ const VERIFIED_PLACEMENTS = [
     name: 'Nithin Mon',
     role: 'Passenger Service Agent',
     airport: 'Chennai International Airport',
-    batch: 'Batch 2024',
+    batch: 'Batch 2026',
     quote:
       '"Grooming standards, practical mock drills, and Founder Sahaya Rahul Robinson\'s mentorship prepared us with world-class rigor."',
   },
@@ -129,7 +133,7 @@ const VERIFIED_PLACEMENTS = [
     name: 'Jeen Varshini',
     role: 'Ground Operations Executive',
     airport: 'Chennai International Airport',
-    batch: 'Batch 2024',
+    batch: 'Batch 2026',
     quote:
       '"Thorough airline ticketing and software training paired with direct airport recruitment support right here in Colachel."',
   },
@@ -488,7 +492,7 @@ export async function generateBrochurePdfBytes(
   dy -= 18;
   dy = drawWrappedText(
     p1,
-    '"Our mission is to unlock international aviation horizons for youth right here from Colachel and across Tamil Nadu."',
+    '"Our mission is to unlock international aviation horizons for youth right here from Kanyakumari and across Tamil Nadu and Kerala."',
     {
       x: 70,
       y: dy,
@@ -937,7 +941,7 @@ export async function generateBrochurePdfBytes(
     pageWidth,
     pageHeight,
     'THE 6-MONTH IMMERSIVE CURRICULUM & PLACEMENTS',
-    'INCLUDED SUPPORTING MODULES, VERIFIED BATCH 2024 ALUMNI & ADMISSIONS DESK',
+    'INCLUDED SUPPORTING MODULES, VERIFIED BATCH 2026 ALUMNI & ADMISSIONS DESK',
     'PAGE 03 / 03',
     fonts,
     embeddedLogo,
@@ -1006,9 +1010,9 @@ export async function generateBrochurePdfBytes(
     }
   });
 
-  // Section B: Verified Batch 2024 Placements at Chennai International Airport
+  // Section B: Verified Batch 2026 Placements at Chennai International Airport
   const placementsHeadingY = row2Top - modCardH - 24;
-  p3.drawText('THE AVE MARIA EXPERIENCE  |  VERIFIED BATCH 2024 PLACEMENTS', {
+  p3.drawText('THE AVE MARIA EXPERIENCE  |  VERIFIED BATCH 2026 PLACEMENTS', {
     x: 40,
     y: placementsHeadingY,
     size: 9.5,

@@ -30,12 +30,12 @@ const ACADEMY_FILMS: AcademyFilm[] = [
     category: 'Interactive Classroom & Fun Learning',
     title: 'Fun Learning & Aviation Quiz Challenge',
     duration: '0:28',
-    location: 'Placed Batch 2024 Cadets · Colachel Campus',
+    location: 'Placed Batch 2026 Cadets · Colachel Campus',
     description:
-      'Watch how joyful, engaging classroom drills build real airline confidence. Every uniformed cadet in this aviation quiz reel—including our featured Batch 2024 alumni above—has successfully secured placement in the aviation industry.',
+      'Watch how joyful, engaging classroom drills build real airline confidence. Every uniformed cadet in this aviation quiz reel—including our featured Batch 2026 alumni above—has successfully secured placement in the aviation industry.',
     highlights: [
       'Live runway, IATA code (6E), FIDS & aircraft Q&A',
-      'Featuring our placed Batch 2024 airport graduates',
+      'Featuring our placed Batch 2026 airport graduates',
       'Confidence-building fun learning at Palli Junction, Colachel',
     ],
     src: MEDIA.funLearningVideo,
@@ -144,7 +144,7 @@ export function AcademyFilmsSection() {
           </h2>
           <div className="mx-auto h-px w-16 bg-[#C6A45B]" />
           <p className="text-base leading-relaxed text-[#F5F6F8]/80">
-            Real moments from our interactive classroom quizzes with placed Batch 2024
+            Real moments from our interactive classroom quizzes with placed Batch 2026
             cadets, live airport exposure visits, and campus celebrations in Colachel.
           </p>
         </div>

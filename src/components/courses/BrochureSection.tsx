@@ -75,7 +75,7 @@ export function BrochureSection({ onEnquire }: BrochureSectionProps) {
             <p className="max-w-2xl text-base leading-relaxed text-[#F5F6F8]/80">
               Review the complete six-month training structure, module-by-module
               curricula for Ground Staff Management and Cabin Crew Management,
-              included communication and grooming modules, verified Batch 2024
+              included communication and grooming modules, verified Batch 2026
               placements, and admissions contact details in one navy-and-gold PDF.
             </p>
 

@@ -56,7 +56,7 @@ export function AdmissionEnquiryForm({
         referenceId: string;
         message: string;
       }
-    | { status: 'error'; message: string }
+    | { status: 'error'; message: string; whatsappUrl?: string }
   >({ status: 'idle' });
 
   const {
@@ -76,14 +76,41 @@ export function AdmissionEnquiryForm({
     },
   });
 
+  const buildPrefilledWhatsAppUrl = (values: EnquiryFormValues) => {
+    const lines = [
+      'Hello Ave Maria Aviation Academy, I would like to submit an admission enquiry:',
+      `Name: ${values.studentName}`,
+      `Phone: ${values.phone}`,
+      `Email: ${values.email}`,
+      `Preferred Programme: ${values.preferredProgramme}`,
+      `Course Selection: ${values.courseSelection}`,
+      values.message ? `Message: ${values.message}` : '',
+    ].filter(Boolean);
+    return ACADEMY.whatsapp.getUrl(lines.join('\n'));
+  };
+
   const onSubmit = async (values: EnquiryFormValues) => {
     setSubmitState({ status: 'submitting' });
+    const whatsappFallbackUrl = buildPrefilledWhatsAppUrl(values);
+
     try {
       const response = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(values),
       });
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setSubmitState({
+          status: 'error',
+          message:
+            'Online form submission requires the live backend server. Please send your pre-filled enquiry directly via WhatsApp or call +91 63740 39328.',
+          whatsappUrl: whatsappFallbackUrl,
+        });
+        return;
+      }
+
       const data = await response.json();
 
       if (!response.ok || !data.ok) {
@@ -92,6 +119,7 @@ export function AdmissionEnquiryForm({
           message:
             data.error ||
             'Could not record your enquiry. Please check your details and try again.',
+          whatsappUrl: whatsappFallbackUrl,
         });
         return;
       }
@@ -106,7 +134,8 @@ export function AdmissionEnquiryForm({
       setSubmitState({
         status: 'error',
         message:
-          'Network error while submitting your enquiry. Please try again shortly.',
+          'Unable to reach the admissions server right now. Please send your enquiry directly on WhatsApp or call +91 63740 39328.',
+        whatsappUrl: whatsappFallbackUrl,
       });
     }
   };
@@ -150,7 +179,19 @@ export function AdmissionEnquiryForm({
         >
           <div className="flex items-start gap-3">
             <AlertCircle className="h-5 w-5 text-rose-300 shrink-0 mt-0.5" />
-            <p>{submitState.message}</p>
+            <div className="space-y-2.5">
+              <p>{submitState.message}</p>
+              {submitState.whatsappUrl && (
+                <a
+                  href={submitState.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-sm bg-[#C6A45B] px-4 py-2 text-xs font-semibold tracking-[0.12em] uppercase text-[#071A33] hover:bg-[#D8BA74] transition-colors"
+                >
+                  Send Pre-filled Enquiry on WhatsApp
+                </a>
+              )}
+            </div>
           </div>
         </div>
       )}

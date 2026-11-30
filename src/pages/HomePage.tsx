@@ -20,6 +20,7 @@ import {
 } from '../data/courses';
 import { MEDIA } from '../data/media';
 import { BrandMark, BrandedAviationPhoto } from '../components/branding/BrandMark';
+import { AnimatedCourseVisual } from '../components/courses/AnimatedCourseVisual';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
 import { BrochureSection } from '../components/courses/BrochureSection';
 import { AdmissionsCtaBand } from '../components/layout/AdmissionsCtaBand';
@@ -264,13 +265,21 @@ export function HomePage({ onNavigate }: HomePageProps) {
             {FLAGSHIP_COURSES.map((course) => (
               <article
                 key={course.id}
-                className="group flex flex-col overflow-hidden rounded-sm border border-[#C6A45B]/55 bg-[#071A33] shadow-[0_24px_48px_-24px_rgba(7,26,51,0.42)]"
+                className="group relative flex flex-col overflow-hidden rounded-sm border border-[#C6A45B]/70 bg-[#071A33] shadow-[0_32px_68px_-24px_rgba(7,26,51,0.58)]"
               >
-                <BrandedAviationPhoto
+                <div
+                  aria-hidden="true"
+                  className="h-[3px] w-full bg-gradient-to-r from-[#8C6A2B] via-[#F5DFAA] to-[#8C6A2B]"
+                />
+                <AnimatedCourseVisual
                   src={course.image}
                   alt={course.imageAlt}
-                  caption={`Course ${course.number}`}
-                  className="aspect-[16/10] w-full border-0 border-b border-[#C6A45B]/20"
+                  courseNumber={course.number}
+                  roleSummary={course.roleVisualSummary}
+                  variant={
+                    course.id === 'ground-staff-management' ? 'ground' : 'cabin'
+                  }
+                  className="h-[430px] sm:h-[500px] lg:h-[520px] w-full border-b border-[#C6A45B]/45"
                 />
 
                 <div className="flex flex-1 flex-col p-7 sm:p-9">
@@ -571,7 +580,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center space-y-4">
             <p className="text-xs font-semibold tracking-[0.22em] uppercase text-[#9A7A38]">
-              Student Testimonials · Verified Batch 2024 Placements
+              Student Testimonials · Verified Batch 2026 Placements
             </p>
             <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#071A33] text-balance">
               THE AVE MARIA EXPERIENCE

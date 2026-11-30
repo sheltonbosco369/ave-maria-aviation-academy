@@ -335,6 +335,71 @@
   animation: goldTitleShimmer 7s ease-in-out infinite;
 }
 
+/* 3D Animated Cinematic Course Visual Reels */
+@keyframes courseReelGround {
+  0% {
+    transform: scale(1.06) translate3d(-1.8%, 0.6%, 0) rotate(-0.35deg);
+  }
+  50% {
+    transform: scale(1.13) translate3d(0.6%, -1.1%, 0) rotate(0.25deg);
+  }
+  100% {
+    transform: scale(1.08) translate3d(1.9%, 0.4%, 0) rotate(-0.2deg);
+  }
+}
+
+@keyframes courseReelCabin {
+  0% {
+    transform: scale(1.08) translate3d(1.6%, -0.5%, 0) rotate(0.3deg);
+  }
+  50% {
+    transform: scale(1.14) translate3d(-0.8%, 0.9%, 0) rotate(-0.25deg);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.8%, -0.7%, 0) rotate(0.2deg);
+  }
+}
+
+@keyframes courseStage3DFloatA {
+  0%, 100% {
+    transform: rotateX(1.6deg) rotateY(-2.2deg) translateZ(0px);
+  }
+  50% {
+    transform: rotateX(-1.4deg) rotateY(2.2deg) translateZ(10px);
+  }
+}
+
+@keyframes courseStage3DFloatB {
+  0%, 100% {
+    transform: rotateX(-1.5deg) rotateY(2.1deg) translateZ(0px);
+  }
+  50% {
+    transform: rotateX(1.6deg) rotateY(-2.1deg) translateZ(10px);
+  }
+}
+
+.course-reel-ground {
+  animation: courseReelGround 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.course-reel-cabin {
+  animation: courseReelCabin 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.course-3d-float-a {
+  animation: courseStage3DFloatA 8.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.course-3d-float-b {
+  animation: courseStage3DFloatB 9s ease-in-out -2.4s infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .runway-light {
     animation: none;
@@ -356,7 +421,11 @@
   .gallery-3d-sheen,
   .gold-foil-sheen,
   .shining-gold-heading,
-  .burnished-gold-stat {
+  .burnished-gold-stat,
+  .course-reel-ground,
+  .course-reel-cabin,
+  .course-3d-float-a,
+  .course-3d-float-b {
     animation: none;
     transform: none;
   }

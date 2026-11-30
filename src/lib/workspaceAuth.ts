@@ -1,20 +1,38 @@
-import { getApp, getApps, initializeApp } from 'firebase/app';
+import { getApp, getApps, initializeApp, type FirebaseOptions } from 'firebase/app';
 import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
+  type Auth,
   type User,
 } from 'firebase/auth';
-import firebaseConfig from '../../firebase-applet-config.json';
 
 export const SCOPES = [
   'https://www.googleapis.com/auth/gmail.send',
   'https://www.googleapis.com/auth/spreadsheets',
 ] as const;
 
-const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-const auth = getAuth(app);
+const localFirebaseModules = import.meta.glob<{ default: FirebaseOptions }>(
+  '../../firebase-applet-config.json',
+  { eager: true },
+);
+
+function resolveFirebaseConfig(): FirebaseOptions | null {
+  const localConfig = Object.values(localFirebaseModules)[0]?.default;
+  if (localConfig?.apiKey && localConfig?.projectId) {
+    return localConfig;
+  }
+  return null;
+}
+
+const resolvedConfig = resolveFirebaseConfig();
+const app = resolvedConfig
+  ? getApps().length > 0
+    ? getApp()
+    : initializeApp(resolvedConfig)
+  : null;
+const auth: Auth | null = app ? getAuth(app) : null;
 
 const provider = new GoogleAuthProvider();
 for (const scope of SCOPES) {
@@ -34,6 +52,11 @@ export const initAuth = (
   onAuthSuccess?: (user: User, token: string) => void,
   onAuthFailure?: () => void,
 ) => {
+  if (!auth) {
+    onAuthFailure?.();
+    return () => {};
+  }
+
   return onAuthStateChanged(auth, (user: User | null) => {
     cachedUser = user;
     if (user) {
@@ -55,6 +78,12 @@ export const googleSignIn = async (): Promise<{
   user: User;
   accessToken: string;
 }> => {
+  if (!auth) {
+    throw new Error(
+      'Google sign-in is only available when the academy Admissions Desk backend and Firebase configuration are active.',
+    );
+  }
+
   try {
     isSigningIn = true;
     const result = await signInWithPopup(auth, provider);
@@ -73,7 +102,7 @@ export const googleSignIn = async (): Promise<{
 
 export const getAccessToken = (): string | null => cachedAccessToken;
 
-export const getCurrentUser = (): User | null => cachedUser ?? auth.currentUser;
+export const getCurrentUser = (): User | null => cachedUser ?? auth?.currentUser ?? null;
 
 export const clearCachedAccessToken = (): void => {
   cachedAccessToken = null;
@@ -82,5 +111,7 @@ export const clearCachedAccessToken = (): void => {
 export const logout = async (): Promise<void> => {
   cachedAccessToken = null;
   cachedUser = null;
-  await auth.signOut();
+  if (auth) {
+    await auth.signOut();
+  }
 };

@@ -5,7 +5,7 @@ import {
   SUPPORTING_MODULES,
   type FlagshipCourse,
 } from '../data/courses';
-import { BrandedAviationPhoto } from '../components/branding/BrandMark';
+import { AnimatedCourseVisual } from '../components/courses/AnimatedCourseVisual';
 import { BrochureSection } from '../components/courses/BrochureSection';
 import { AdmissionsCtaBand } from '../components/layout/AdmissionsCtaBand';
 
@@ -82,11 +82,15 @@ export function CourseDetailPage({
             </div>
 
             <div className="lg:col-span-5 group">
-              <BrandedAviationPhoto
+              <AnimatedCourseVisual
                 src={course.image}
                 alt={course.imageAlt}
-                caption={`Course ${course.number}`}
-                className="aspect-[4/3] w-full rounded-sm"
+                courseNumber={course.number}
+                roleSummary={course.roleVisualSummary}
+                variant={
+                  course.id === 'ground-staff-management' ? 'ground' : 'cabin'
+                }
+                className="h-[430px] sm:h-[500px] w-full rounded-sm border border-[#C6A45B]/65 shadow-[0_28px_60px_-20px_rgba(0,0,0,0.65)]"
               />
             </div>
           </div>

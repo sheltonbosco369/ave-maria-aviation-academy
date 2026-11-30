@@ -13,9 +13,26 @@ import { GalleryPage } from './pages/GalleryPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdmissionsDeskPage } from './pages/AdmissionsDeskPage';
 import { useReducedMotion } from './lib/webgl';
+import { getBasePath } from './lib/assetUrl';
+
+const BASE_PREFIX = getBasePath().replace(/\/+$/, '');
+
+function stripBasePath(pathname: string): string {
+  if (BASE_PREFIX && (pathname === BASE_PREFIX || pathname.startsWith(`${BASE_PREFIX}/`))) {
+    return pathname.slice(BASE_PREFIX.length) || '/';
+  }
+  return pathname;
+}
+
+function toBrowserPath(routePath: string): string {
+  const normalized = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+  if (!BASE_PREFIX) return normalized;
+  return normalized === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${normalized}`;
+}
 
 function normalizePath(pathname: string): string {
-  const clean = pathname.replace(/\/+$/, '') || '/';
+  const stripped = stripBasePath(pathname);
+  const clean = stripped.replace(/\/+$/, '') || '/';
   if (clean in ROUTE_META) return clean;
   return '/';
 }
@@ -59,7 +76,7 @@ export default function App() {
     const ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute('content', meta.description);
 
-    const canonicalUrl = window.location.origin + currentPath;
+    const canonicalUrl = window.location.origin + toBrowserPath(currentPath);
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement('link');
@@ -71,8 +88,9 @@ export default function App() {
 
   const navigate = useCallback((path: string) => {
     const target = normalizePath(path);
-    if (target !== window.location.pathname) {
-      window.history.pushState({}, '', target);
+    const browserPath = toBrowserPath(target);
+    if (browserPath !== window.location.pathname) {
+      window.history.pushState({}, '', browserPath);
     }
     setCurrentPath(target);
     window.scrollTo({ top: 0, behavior: 'smooth' });

@@ -8,3 +8,6 @@ coverage/
 !.env.example
 data/
 .gmp_cache/
+.aistudio/
+firebase-applet-config.json
+

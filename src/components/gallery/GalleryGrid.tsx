@@ -110,7 +110,7 @@ function Gallery3DImageCard({
               alt={item.title}
               loading="lazy"
               referrerPolicy="no-referrer"
-              className={`w-full object-cover ${motionClass} ${aspectClass}`}
+              className={`w-full object-cover ${item.aspect === 'portrait' ? 'object-top' : 'object-center'} ${motionClass} ${aspectClass}`}
               style={
                 hovered
                   ? {

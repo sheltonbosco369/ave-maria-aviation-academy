@@ -32,39 +32,96 @@ export function DirectorMessageSection({
           }
         >
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-center">
-            {/* Director Portrait Column */}
+            {/* Founder Executive Portrait Column */}
             <div className="lg:col-span-4 flex flex-col items-center text-center">
-              <div className="relative w-full max-w-[300px] overflow-hidden rounded-sm border-2 border-[#C6A45B]/75 bg-[#071A33] aspect-[3/4]">
-                {!imgFailed ? (
-                  <img
-                    src={MEDIA.directorPortraitPath}
-                    alt={`${ACADEMY.director}, ${ACADEMY.directorTitle} — ${ACADEMY.name}`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#E5CD96]">
-                    <User className="h-10 w-10" />
-                    <p className="mt-3 font-serif text-xl font-semibold text-white">
-                      {ACADEMY.director}
-                    </p>
-                  </div>
-                )}
-                {/* Subtle official academy circular emblem in bottom-right corner */}
-                <span className="pointer-events-none absolute bottom-3 right-3 h-10 w-10 overflow-hidden rounded-full border border-[#E5CD96]/80 bg-[#071A33] shadow-md">
-                  <img
-                    src={MEDIA.officialLogoPath}
-                    alt=""
+              <div className="group relative w-full max-w-[320px] rounded-sm bg-gradient-to-b from-[#0E274B] via-[#071A33] to-[#041022] p-2.5 border border-[#C6A45B]/85 shadow-[0_32px_64px_-22px_rgba(7,26,51,0.58)]">
+                {/* Outer Royal Champagne-Gold Corner Accents */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -left-px h-5 w-5 border-t-2 border-l-2 border-[#F5DFAA]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-px -right-px h-5 w-5 border-t-2 border-r-2 border-[#F5DFAA]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -left-px h-5 w-5 border-b-2 border-l-2 border-[#F5DFAA]"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -bottom-px -right-px h-5 w-5 border-b-2 border-r-2 border-[#F5DFAA]"
+                />
+
+                <div className="relative w-full overflow-hidden rounded-[2px] border border-[#E5CD96]/55 bg-[#071A33] aspect-[4/5]">
+                  {!imgFailed ? (
+                    <>
+                      <img
+                        src={MEDIA.directorPortraitPath}
+                        alt={`${ACADEMY.director}, ${ACADEMY.directorTitle} — ${ACADEMY.name}`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() => setImgFailed(true)}
+                        className="h-full w-full object-cover object-top contrast-[1.04] saturate-[1.03] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                      />
+                      {/* Soft Studio Gallery Vignette & Warm Editorial Rim Blend */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            'radial-gradient(circle at 50% 38%, rgba(255,248,232,0) 48%, rgba(7,26,51,0.22) 100%)',
+                        }}
+                      />
+                      {/* Measured Bottom Midnight-Navy Signature Scrim */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-28"
+                        style={{
+                          background:
+                            'linear-gradient(to top, rgba(4,16,33,0.88) 0%, rgba(7,26,51,0.38) 52%, transparent 100%)',
+                        }}
+                      />
+                    </>
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center text-[#E5CD96]">
+                      <User className="h-10 w-10" />
+                      <p className="mt-3 font-serif text-xl font-semibold text-white">
+                        {ACADEMY.director}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Subtle Inner Hairline Gold Rim */}
+                  <div
                     aria-hidden="true"
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover scale-[1.03]"
+                    className="pointer-events-none absolute inset-2 border border-[#E5CD96]/30"
                   />
-                </span>
+
+                  {/* Bottom Editorial Signature Bar & Official Academy Seal */}
+                  <div className="pointer-events-none absolute inset-x-3.5 bottom-3 flex items-end justify-between gap-2 text-left">
+                    <div className="min-w-0">
+                      <p className="text-[9px] font-semibold tracking-[0.22em] uppercase text-[#F4DFAA] drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)]">
+                        {ACADEMY.directorTitle}
+                      </p>
+                      <p className="font-serif text-sm font-semibold tracking-wider text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] truncate">
+                        {ACADEMY.director}
+                      </p>
+                    </div>
+                    <span className="h-10 w-10 overflow-hidden rounded-full border border-[#F4DFAA]/90 bg-[#071A33] shadow-[0_4px_14px_rgba(0,0,0,0.65)] shrink-0">
+                      <img
+                        src={MEDIA.officialLogoPath}
+                        alt=""
+                        aria-hidden="true"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover scale-[1.03]"
+                      />
+                    </span>
+                  </div>
+                </div>
               </div>
 
-              <div className="mt-6 space-y-1">
+              <div className="mt-6 space-y-1.5">
                 <h3
                   className={`font-serif text-2xl font-semibold tracking-wide ${
                     isDark ? 'text-white' : 'text-[#071A33]'
@@ -72,6 +129,7 @@ export function DirectorMessageSection({
                 >
                   {ACADEMY.director.toUpperCase()}
                 </h3>
+                <div className="mx-auto h-px w-14 bg-gradient-to-r from-transparent via-[#C6A45B] to-transparent" />
                 <p
                   className={`text-xs font-semibold tracking-[0.18em] uppercase ${
                     isDark ? 'text-[#E5CD96]' : 'text-[#9A7A38]'
