@@ -739,62 +739,60 @@ export default function InteractiveCourseScene({
       {/* Grand Collapsible Bottom Control Console */}
       <div className="absolute inset-x-3.5 bottom-3.5 z-10 flex flex-col items-stretch">
         {dockOpen ? (
-          <div className="rounded-sm border border-[#C6A45B]/60 bg-[#051326]/96 px-3 py-2 shadow-[0_14px_36px_rgba(0,0,0,0.72)]">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {subjects.map((subject) => {
-                  const selected = subject.id === selectedId;
-                  return (
-                    <button
-                      key={subject.id}
-                      type="button"
-                      onClick={() => focusSubject(subject)}
-                      className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] font-medium tracking-wide transition-colors whitespace-nowrap ${
-                        selected
-                          ? 'border-[#FFF0C2] bg-gradient-to-r from-[#E5CD96] to-[#C6A45B] text-[#051326] font-semibold shadow'
-                          : 'border-[#C6A45B]/35 bg-[#0A203E] text-[#F5F6F8]/92 hover:border-[#E5CD96]/80 hover:text-[#F4DFAA]'
-                      }`}
-                    >
-                      {subject.category === 'staff' ? (
-                        <UserCheck className="h-3 w-3 shrink-0" />
-                      ) : subject.category === 'aircraft' ? (
-                        <Plane className="h-3 w-3 shrink-0" />
-                      ) : (
-                        <Users className="h-3 w-3 shrink-0" />
-                      )}
-                      <span>{subject.shortLabel}</span>
-                    </button>
-                  );
-                })}
-              </div>
+          <div className="rounded-sm border border-[#C6A45B]/60 bg-[#051326]/96 px-2.5 py-2 shadow-[0_14px_36px_rgba(0,0,0,0.72)]">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {subjects.map((subject) => {
+                const selected = subject.id === selectedId;
+                return (
+                  <button
+                    key={subject.id}
+                    type="button"
+                    onClick={() => focusSubject(subject)}
+                    className={`inline-flex items-center gap-1 rounded-sm border px-2 py-1 text-[10.5px] font-medium tracking-wide transition-colors whitespace-nowrap ${
+                      selected
+                        ? 'border-[#FFF0C2] bg-gradient-to-r from-[#E5CD96] to-[#C6A45B] text-[#051326] font-semibold shadow'
+                        : 'border-[#C6A45B]/35 bg-[#0A203E] text-[#F5F6F8]/92 hover:border-[#E5CD96]/80 hover:text-[#F4DFAA]'
+                    }`}
+                  >
+                    {subject.category === 'staff' ? (
+                      <UserCheck className="h-3 w-3 shrink-0" />
+                    ) : subject.category === 'aircraft' ? (
+                      <Plane className="h-3 w-3 shrink-0" />
+                    ) : (
+                      <Users className="h-3 w-3 shrink-0" />
+                    )}
+                    <span>{subject.shortLabel}</span>
+                  </button>
+                );
+              })}
 
-              <div className="flex items-center gap-1">
+              <div className="ml-auto flex items-center gap-1 shrink-0">
                 <button
                   type="button"
                   onClick={() => setPaused((prev) => !prev)}
                   aria-label={paused ? 'Play 3D motion' : 'Pause 3D motion'}
                   title={paused ? 'Play 3D motion' : 'Pause 3D motion'}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-[#C6A45B]/40 bg-[#0A203E] text-[#E5CD96] hover:border-[#E5CD96] hover:text-white transition-colors"
+                  className="inline-flex h-6.5 w-6.5 items-center justify-center rounded-sm border border-[#C6A45B]/40 bg-[#0A203E] text-[#E5CD96] hover:border-[#E5CD96] hover:text-white transition-colors"
                 >
-                  {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+                  {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
                 </button>
                 <button
                   type="button"
                   onClick={resetView}
                   aria-label="Reset camera view"
                   title="Reset camera view"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-[#C6A45B]/40 bg-[#0A203E] text-[#E5CD96] hover:border-[#E5CD96] hover:text-white transition-colors"
+                  className="inline-flex h-6.5 w-6.5 items-center justify-center rounded-sm border border-[#C6A45B]/40 bg-[#0A203E] text-[#E5CD96] hover:border-[#E5CD96] hover:text-white transition-colors"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
+                  <RotateCcw className="h-3 w-3" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setDockOpen(false)}
                   aria-label="Hide controls"
                   title="Hide controls"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-[#C6A45B]/40 bg-[#0A203E] text-[#E5CD96] hover:border-[#E5CD96] hover:text-white transition-colors"
+                  className="inline-flex h-6.5 w-6.5 items-center justify-center rounded-sm border border-[#C6A45B]/40 bg-[#0A203E] text-[#E5CD96] hover:border-[#E5CD96] hover:text-white transition-colors"
                 >
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown className="h-3 w-3" />
                 </button>
               </div>
             </div>
